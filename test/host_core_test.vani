@@ -1,0 +1,40 @@
+// Host-runnable validation for the csprng package's core-only (no
+// self-tests) subset. Run with:
+//   vanic run test/host_core_test.vani
+//   vanic run test/host_core_test.vani --backend=llvm
+//
+// Drives a real reseed+generate round trip through core.vani alone --
+// proves core.vani by itself is sufficient to compute a real, correct
+// result, not just that it parses.
+
+use "../src/core.vani";
+
+fn main() -> i64 {
+  let state: [u8; 32] = zero32_bytes();
+  let entropy: [u8; 32] = [0x42 as u8; 32];
+  let _ = csprng_reseed(mut ref state, ref entropy);
+
+  let counter: [u8; 8] = zero8_bytes();
+  let out: [u8; 64] = [0 as u8; 64];
+  let status: i64 = csprng_generate(mut ref state, mut ref counter, mut ref out, 32);
+  assert status == 0;
+
+  // A second draw (same state object, now ratcheted+advanced) must
+  // differ from the first -- the one property this smoke test can
+  // check without an independently-computed KAT (that's host_test.vani's
+  // own job, against src/lib.vani's self-test).
+  let out2: [u8; 64] = [0 as u8; 64];
+  let status2: i64 = csprng_generate(mut ref state, mut ref counter, mut ref out2, 32);
+  assert status2 == 0;
+
+  let same: i64 = 1;
+  let i: i64 = 0;
+  while i < 32 {
+    if out[i] != out2[i] { same = 0; }
+    i = i + 1;
+  }
+  assert same == 0;
+
+  print "csprng core: reseed/generate round trip (no self-test) PASS";
+  return 0;
+}

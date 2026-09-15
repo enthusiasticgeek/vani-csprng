@@ -1,0 +1,11 @@
+// Host-runnable validation for the csprng package. Run with:
+//   vanic run test/host_test.vani
+//   vanic run test/host_test.vani --backend=llvm
+
+use "../src/lib.vani";
+
+fn main() -> i64 {
+  assert csprng_self_test() == 1;
+  print "csprng: all self-tests PASS";
+  return 0;
+}
