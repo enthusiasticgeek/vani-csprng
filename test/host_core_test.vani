@@ -14,7 +14,7 @@ fn main() -> i64 {
   let entropy: [u8; 32] = [0x42 as u8; 32];
   let _ = csprng_reseed(mut ref state, ref entropy);
 
-  let counter: [u8; 8] = zero8_bytes();
+  let counter: [u8; 8] = csprng_zero8_bytes();
   let out: [u8; 64] = [0 as u8; 64];
   let status: i64 = csprng_generate(mut ref state, mut ref counter, mut ref out, 32);
   assert status == 0;

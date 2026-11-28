@@ -19,7 +19,7 @@ fn zero32_bytes() -> [u8; 32] {
   return [0 as u8; 32];
 }
 
-fn zero8_bytes() -> [u8; 8] {
+fn csprng_zero8_bytes() -> [u8; 8] {
   return [0 as u8; 8];
 }
 

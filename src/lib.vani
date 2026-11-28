@@ -19,7 +19,7 @@ fn zero32_bytes() -> [u8; 32] {
   return [0 as u8; 32];
 }
 
-fn zero8_bytes() -> [u8; 8] {
+fn csprng_zero8_bytes() -> [u8; 8] {
   return [0 as u8; 8];
 }
 
@@ -186,7 +186,7 @@ fn csprng_self_test() -> i64 {
     i = i + 1;
   }
 
-  let counter: [u8; 8] = zero8_bytes();
+  let counter: [u8; 8] = csprng_zero8_bytes();
   let out40: [u8; 64] = [0 as u8; 64];
   let _ = csprng_generate(mut ref state, mut ref counter, mut ref out40, 40);
 
